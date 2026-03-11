@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[FIRM NAME] Law | Corporate & Business Law</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #112240;
+    --navy-light: #1a3356;
+    --gold: #C9A84C;
+    --gold-light: #E2C47A;
+    --gold-pale: #f5e9c8;
+    --cream: #F8F5EE;
+    --white: #FFFFFF;
+    --gray-light: #f0ede6;
+    --gray-mid: #8a8a8a;
+    --text-dark: #1a1a2e;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    height: 80px;
+    background: var(--navy);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    height: 64px;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 42px;
+    height: 42px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .nav-logo-mark svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .nav-logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nav-logo-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--navy) !important;
+    background: var(--gold);
+    padding: 10px 22px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold-light) !important;
+    transform: translateY(-1px);
+  }
+
+  .nav-cta::after { display: none !important; }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    opacity: 0.6;
+  }
+
+  .hero-bg-glow {
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-gold-line {
+    position: absolute;
+    left: 60px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+    opacity: 0.4;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 140px 60px 100px 100px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .btn-primary {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--gold);
+    padding: 16px 36px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 16px 36px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 80px;
+    padding-top: 60px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  .hero-stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .hero-stat-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .hero-image-side {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 40%;
+    overflow: hidden;
+  }
+
+  .hero-image-side::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--navy) 0%, transparent 40%);
+    z-index: 1;
+  }
+
+  .hero-image-placeholder {
+    width: 100%; height: 100%;
+    background: var(--navy-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-building-svg {
+    opacity: 0.15;
+    width: 80%;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { position: relative; }
+
+  .section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #444;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--cream);
+    padding: 120px 60px;
+  }
+
+  .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .about-image-block {
+    position: relative;
+  }
+
+  .about-img-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--navy-mid);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-img-frame::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 80%; height: 80%;
+    border: 1px solid var(--gold);
+    z-index: -1;
+  }
+
+  .about-img-inner {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  }
+
+  .about-img-inner svg {
+    opacity: 0.2;
+    width: 60%;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: 40px; left: -30px;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 20px 28px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .about-badge-num {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    display: block;
+  }
+
+  .about-badge-txt {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 4px;
+  }
+
+  .about-content .section-body { margin-bottom: 28px; }
+
+  .about-list {
+    list-style: none;
+    margin: 32px 0;
+  }
+
+  .about-list li {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(10,22,40,0.08);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .about-list li::before {
+    content: '';
+    display: block;
+    width: 6px; height: 6px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── PRACTICE AREAS ── */
+  .practice {
+    background: var(--navy);
+    padding: 120px 60px;
+    overflow: hidden;
+  }
+
+  .practice-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .practice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 72px;
+  }
+
+  .practice-header .section-label,
+  .practice-header .section-title { color: var(--white); }
+
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .practice-card {
+    background: var(--navy-mid);
+    padding: 48px 40px;
+    border-top: 2px solid transparent;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .practice-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    transform-origin: left;
+  }
+
+  .practice-card:hover::before { transform: scaleX(1); }
+
+  .practice-card:hover {
+    background: var(--navy-light);
+    transform: translateY(-4px);
+  }
+
+  .practice-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 28px;
+    color: var(--gold);
+  }
+
+  .practice-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .practice-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 28px;
+  }
+
+  .practice-link {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: gap 0.3s;
+  }
+
+  .practice-link:hover { gap: 16px; }
+
+  .practice-link::after {
+    content: '→';
+    font-size: 14px;
+  }
+
+  /* ── ATTORNEYS ── */
+  .attorneys {
+    background: var(--cream);
+    padding: 120px 60px;
+  }
+
+  .attorneys-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .attorneys-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 80px;
+  }
+
+  .attorneys-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .attorney-card {
+    background: var(--white);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .attorney-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(10,22,40,0.12);
+  }
+
+  .attorney-photo {
+    aspect-ratio: 3/4;
+    background: var(--navy-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .attorney-photo-inner {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .attorney-photo-inner svg { opacity: 0.15; width: 50%; }
+
+  .attorney-photo-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to top, var(--navy) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .attorney-card:hover .attorney-photo-overlay { opacity: 1; }
+
+  .attorney-info {
+    padding: 28px 28px 32px;
+    border-top: 2px solid var(--gold);
+  }
+
+  .attorney-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .attorney-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .attorney-bio {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #666;
+  }
+
+  /* ── WHY US ── */
+  .why {
+    background: var(--navy);
+    padding: 120px 60px;
+  }
+
+  .why-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .why-content .section-label { color: var(--gold); }
+  .why-content .section-title { color: var(--white); }
+  .why-content .section-body { color: rgba(255,255,255,0.6); margin-bottom: 40px; }
+
+  .why-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .why-pillar {
+    background: var(--navy-mid);
+    padding: 32px 28px;
+    transition: background 0.3s;
+  }
+
+  .why-pillar:hover { background: var(--navy-light); }
+
+  .why-pillar-icon {
+    width: 32px; height: 32px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .why-pillar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .why-pillar-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+  }
+
+  .why-visual {
+    position: relative;
+  }
+
+  .why-quote-block {
+    background: var(--gold);
+    padding: 52px 48px;
+    position: relative;
+  }
+
+  .why-quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    line-height: 0.6;
+    color: rgba(10,22,40,0.15);
+    position: absolute;
+    top: 32px; left: 32px;
+    font-weight: 700;
+  }
+
+  .why-quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-style: italic;
+    color: var(--navy);
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 28px;
+  }
+
+  .why-quote-attr {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(10,22,40,0.6);
+  }
+
+  .why-quote-block::after {
+    content: '';
+    position: absolute;
+    bottom: -16px; right: -16px;
+    width: 70%;
+    height: 70%;
+    border: 1px solid rgba(201,168,76,0.3);
+    z-index: -1;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: var(--cream);
+    padding: 120px 60px;
+  }
+
+  .testimonials-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .testimonials-header {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 72px;
+  }
+
+  .testimonials-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    padding: 44px 36px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+
+  .testimonial-card:hover {
+    border-bottom-color: var(--gold);
+    box-shadow: 0 16px 48px rgba(10,22,40,0.08);
+  }
+
+  .testimonial-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+
+  .star {
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--navy);
+    margin-bottom: 28px;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .testimonial-avatar {
+    width: 44px; height: 44px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .testimonial-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+
+  .testimonial-company {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--gray-mid);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--navy);
+    padding: 120px 60px;
+  }
+
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+  }
+
+  .contact-content .section-title { color: var(--white); }
+  .contact-content .section-body { color: rgba(255,255,255,0.55); margin-bottom: 48px; }
+
+  .contact-details { list-style: none; margin-top: 40px; }
+
+  .contact-detail {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    align-items: flex-start;
+  }
+
+  .contact-detail-icon {
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-detail-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .contact-detail-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* FORM */
+  .contact-form {
+    background: var(--navy-mid);
+    padding: 52px 48px;
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    padding: 14px 18px;
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+  }
+
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-input::placeholder,
+  .form-textarea::placeholder {
+    color: rgba(255,255,255,0.2);
+  }
+
+  .form-select option { background: var(--navy); }
+
+  .form-textarea { resize: vertical; min-height: 120px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 18px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: 8px;
+  }
+
+  .form-submit:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .form-disclaimer {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.25);
+    margin-top: 16px;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050d18;
+    padding: 80px 60px 40px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 40px;
+  }
+
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .footer-brand-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .footer-brand-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.7;
+  }
+
+  .footer-col-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .footer-links { list-style: none; }
+
+  .footer-links li { margin-bottom: 12px; }
+
+  .footer-links a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.2);
+  }
+
+  .footer-legal-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .footer-legal-links a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.2);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-legal-links a:hover { color: var(--gold); }
+
+  /* ── GOLD DIVIDER ── */
+  .gold-divider {
+    width: 60px; height: 2px;
+    background: var(--gold);
+    margin: 24px 0;
+  }
+
+  /* ── BANNER ── */
+  .cta-banner {
+    background: var(--gold);
+    padding: 72px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(10,22,40,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,22,40,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .cta-banner-inner { position: relative; z-index: 1; }
+
+  .cta-banner-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .cta-banner-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(10,22,40,0.65);
+    margin-bottom: 36px;
+  }
+
+  .btn-dark {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--navy);
+    padding: 16px 40px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn-dark:hover { background: var(--navy-light); }
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--navy);
+    z-index: 999;
+    padding: 100px 40px 40px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--white);
+    text-decoration: none;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: color 0.2s;
+  }
+
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { padding: 120px 24px 80px; }
+    .hero-image-side { display: none; }
+    .hero-stats { flex-wrap: wrap; gap: 32px; }
+    .about-inner,
+    .why-inner,
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    .about { padding: 80px 24px; }
+    .practice { padding: 80px 24px; }
+    .practice-grid { grid-template-columns: 1fr; }
+    .practice-header { flex-direction: column; gap: 24px; align-items: flex-start; }
+    .attorneys { padding: 80px 24px; }
+    .attorneys-grid { grid-template-columns: 1fr; }
+    .why { padding: 80px 24px; }
+    .why-pillars { grid-template-columns: 1fr; }
+    .testimonials { padding: 80px 24px; }
+    .testimonials-track { grid-template-columns: 1fr; }
+    .contact { padding: 80px 24px; }
+    .contact-form { padding: 36px 28px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 60px 24px 32px; }
+    .footer-top { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .cta-banner { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Geometric balance mark - two rectangles in counterbalance -->
+        <rect x="4" y="14" width="14" height="14" fill="#C9A84C"/>
+        <rect x="24" y="14" width="14" height="14" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+        <line x1="21" y1="6" x2="21" y2="36" stroke="#C9A84C" stroke-width="1" opacity="0.4"/>
+        <line x1="12" y1="36" x2="30" y2="36" stroke="#C9A84C" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">[Firm Name]</span>
+      <span class="nav-logo-sub">Attorneys at Law</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#practice">Practice Areas</a></li>
+    <li><a href="#attorneys">Our Attorneys</a></li>
+    <li><a href="#testimonials">Results</a></li>
+    <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#practice" onclick="toggleMenu()">Practice Areas</a>
+  <a href="#attorneys" onclick="toggleMenu()">Our Attorneys</a>
+  <a href="#testimonials" onclick="toggleMenu()">Results</a>
+  <a href="#contact" onclick="toggleMenu()">Free Consultation</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-gold-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Established Excellence in Corporate Law</div>
+
+    <h1 class="hero-title">
+      Counsel You Can<br>
+      <em>Rely On.</em>
+    </h1>
+
+    <p class="hero-subtitle">
+      Strategic legal representation for businesses, executives, and entrepreneurs navigating the complexities of corporate and commercial law.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary"><span>Schedule a Consultation</span></a>
+      <a href="#practice" class="btn-outline">Our Practice Areas</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-number">25+</div>
+        <div class="hero-stat-label">Years of Practice</div>
+      </div>
+      <div>
+        <div class="hero-stat-number">500+</div>
+        <div class="hero-stat-label">Matters Resolved</div>
+      </div>
+      <div>
+        <div class="hero-stat-number">98%</div>
+        <div class="hero-stat-label">Client Satisfaction</div>
+      </div>
+      <div>
+        <div class="hero-stat-number">3</div>
+        <div class="hero-stat-label">Industry Awards</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image-side">
+    <div class="hero-image-placeholder">
+      <svg class="hero-building-svg" viewBox="0 0 400 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="100" y="100" width="200" height="500" stroke="white" stroke-width="2"/>
+        <rect x="120" y="130" width="40" height="60" stroke="white" stroke-width="1.5"/>
+        <rect x="180" y="130" width="40" height="60" stroke="white" stroke-width="1.5"/>
+        <rect x="240" y="130" width="40" height="60" stroke="white" stroke-width="1.5"/>
+        <rect x="120" y="220" width="40" height="60" stroke="white" stroke-width="1.5"/>
+        <rect x="180" y="220" width="40" height="60" stroke="white" stroke-width="1.5"/>
+        <rect x="240" y="220" width="40" height="60" stroke="white" stroke-width="1.5"/>
+        <rect x="120" y="310" width="40" height="60" stroke="white" stroke-width="1.5"/>
+        <rect x="180" y="310" width="40" height="60" stroke="white" stroke-width="1.5"/>
+        <rect x="240" y="310" width="40" height="60" stroke="white" stroke-width="1.5"/>
+        <rect x="170" y="480" width="60" height="120" stroke="white" stroke-width="1.5"/>
+        <line x1="60" y1="100" x2="340" y2="100" stroke="white" stroke-width="2"/>
+        <line x1="80" y1="80" x2="320" y2="80" stroke="white" stroke-width="1"/>
+        <rect x="160" y="50" width="80" height="30" stroke="white" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-image-block reveal">
+      <div class="about-img-frame">
+        <div class="about-img-inner">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="80" stroke="white" stroke-width="1"/>
+            <path d="M60 140 L100 60 L140 140" stroke="white" stroke-width="2" fill="none"/>
+            <line x1="70" y1="120" x2="130" y2="120" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="about-badge">
+        <span class="about-badge-num">25+</span>
+        <span class="about-badge-txt">Years of Excellence</span>
+      </div>
+    </div>
+
+    <div class="about-content reveal">
+      <div class="section-label">About the Firm</div>
+      <h2 class="section-title">A Legacy Built on <em>Integrity</em></h2>
+      <div class="gold-divider"></div>
+      <p class="section-body">
+        [Firm Name] Law has served corporations, executives, and businesses with distinction for over two decades. Our practice is grounded in the belief that exceptional legal counsel demands both rigorous expertise and unwavering commitment to our clients' objectives.
+      </p>
+      <p class="section-body" style="font-size: 17px; margin-top: 16px;">
+        We bring the experience of seasoned practitioners who have navigated complex transactions, disputes, and regulatory matters across a wide range of industries.
+      </p>
+      <ul class="about-list">
+        <li>Recognised by Chambers & Partners for Corporate Excellence</li>
+        <li>Members of the American Bar Association</li>
+        <li>Rated AV Preeminent by Martindale-Hubbell</li>
+        <li>Serving clients across 12 jurisdictions</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="margin-top: 8px;"><span>Speak With Us</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE AREAS -->
+<section class="practice" id="practice">
+  <div class="practice-inner">
+    <div class="practice-header">
+      <div>
+        <div class="section-label" style="color:rgba(201,168,76,0.8)">What We Do</div>
+        <h2 class="section-title" style="color:white">Our Practice <em>Areas</em></h2>
+      </div>
+      <a href="#contact" class="btn-primary"><span>All Services</span></a>
+    </div>
+
+    <div class="practice-grid">
+      <div class="practice-card reveal">
+        <svg class="practice-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="8" y="12" width="32" height="28" rx="1"/>
+          <path d="M16 12V8a2 2 0 012-2h12a2 2 0 012 2v4"/>
+          <line x1="16" y1="24" x2="32" y2="24"/>
+          <line x1="16" y1="32" x2="24" y2="32"/>
+        </svg>
+        <div class="practice-name">Mergers & Acquisitions</div>
+        <p class="practice-desc">Strategic counsel for business combinations, from due diligence through closing, protecting your interests at every stage of the transaction.</p>
+        <a href="#contact" class="practice-link">Learn More</a>
+      </div>
+
+      <div class="practice-card reveal">
+        <svg class="practice-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M24 6L6 18v24h12V30h12v12h12V18z"/>
+          <rect x="18" y="20" width="12" height="10" rx="0"/>
+        </svg>
+        <div class="practice-name">Corporate Governance</div>
+        <p class="practice-desc">Comprehensive advisory on board structure, fiduciary duties, shareholder rights, and regulatory compliance for public and private entities.</p>
+        <a href="#contact" class="practice-link">Learn More</a>
+      </div>
+
+      <div class="practice-card reveal">
+        <svg class="practice-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="24" cy="24" r="16"/>
+          <path d="M24 14v10l6 4"/>
+        </svg>
+        <div class="practice-name">Commercial Contracts</div>
+        <p class="practice-desc">Drafting, reviewing, and negotiating complex commercial agreements to safeguard your business interests and mitigate legal exposure.</p>
+        <a href="#contact" class="practice-link">Learn More</a>
+      </div>
+
+      <div class="practice-card reveal">
+        <svg class="practice-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 36V16l12-8 12 8v20"/>
+          <path d="M8 36h32"/>
+          <rect x="20" y="24" width="8" height="12"/>
+        </svg>
+        <div class="practice-name">Business Formation</div>
+        <p class="practice-desc">Entity structuring, incorporation, partnership agreements, and operating frameworks designed to protect founders and optimize for growth.</p>
+        <a href="#contact" class="practice-link">Learn More</a>
+      </div>
+
+      <div class="practice-card reveal">
+        <svg class="practice-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M24 6l3 9h9l-7.5 5.5 3 9L24 24l-7.5 5.5 3-9L12 15h9z"/>
+        </svg>
+        <div class="practice-name">Securities & Finance</div>
+        <p class="practice-desc">Capital markets guidance, securities compliance, debt financing, and private equity transactions for institutional and emerging-growth clients.</p>
+        <a href="#contact" class="practice-link">Learn More</a>
+      </div>
+
+      <div class="practice-card reveal">
+        <svg class="practice-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="20" cy="20" r="10"/>
+          <path d="M28 28l10 10"/>
+          <path d="M16 20h8M20 16v8"/>
+        </svg>
+        <div class="practice-name">Dispute Resolution</div>
+        <p class="practice-desc">Commercial litigation, arbitration, and mediation services providing forceful advocacy and strategic resolution of complex business disputes.</p>
+        <a href="#contact" class="practice-link">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTORNEYS -->
+<section class="attorneys" id="attorneys">
+  <div class="attorneys-inner">
+    <div class="attorneys-header reveal">
+      <div class="section-label" style="justify-content: center;">Our Team</div>
+      <h2 class="section-title">Meet Our <em>Attorneys</em></h2>
+      <div class="gold-divider" style="margin: 24px auto;"></div>
+      <p class="section-body" style="font-size: 18px;">Each member of our team brings deep expertise, practical experience, and a genuine dedication to achieving the best possible outcome for our clients.</p>
+    </div>
+
+    <div class="attorneys-grid">
+      <div class="attorney-card reveal">
+        <div class="attorney-photo">
+          <div class="attorney-photo-inner">
+            <svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="1">
+              <circle cx="50" cy="35" r="18"/>
+              <path d="M15 90c0-19 15-32 35-32s35 13 35 32"/>
+            </svg>
+          </div>
+          <div class="attorney-photo-overlay"></div>
+        </div>
+        <div class="attorney-info">
+          <div class="attorney-name">James A. Mitchell</div>
+          <div class="attorney-title">Managing Partner</div>
+          <p class="attorney-bio">30 years of experience in M&A and corporate governance. Former General Counsel at Fortune 500. Harvard Law, JD.</p>
+        </div>
+      </div>
+
+      <div class="attorney-card reveal">
+        <div class="attorney-photo">
+          <div class="attorney-photo-inner">
+            <svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="1">
+              <circle cx="50" cy="35" r="18"/>
+              <path d="M15 90c0-19 15-32 35-32s35 13 35 32"/>
+            </svg>
+          </div>
+          <div class="attorney-photo-overlay"></div>
+        </div>
+        <div class="attorney-info">
+          <div class="attorney-name">Sarah E. Thornton</div>
+          <div class="attorney-title">Senior Partner</div>
+          <p class="attorney-bio">Specialises in securities law and capital markets. Counsel to leading private equity firms. Columbia Law, JD.</p>
+        </div>
+      </div>
+
+      <div class="attorney-card reveal">
+        <div class="attorney-photo">
+          <div class="attorney-photo-inner">
+            <svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="1">
+              <circle cx="50" cy="35" r="18"/>
+              <path d="M15 90c0-19 15-32 35-32s35 13 35 32"/>
+            </svg>
+          </div>
+          <div class="attorney-photo-overlay"></div>
+        </div>
+        <div class="attorney-info">
+          <div class="attorney-name">David R. Caldwell</div>
+          <div class="attorney-title">Partner, Litigation</div>
+          <p class="attorney-bio">Accomplished commercial litigator with a record across federal and state courts. Yale Law, JD.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div class="why-content reveal">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title" style="color:white">The <em>Difference</em><br>Is in the Detail</h2>
+      <div class="gold-divider"></div>
+      <p class="section-body">
+        Our approach combines the analytical rigor of a large firm with the responsiveness and personal attention that only a boutique practice can offer.
+      </p>
+      <div class="why-pillars">
+        <div class="why-pillar">
+          <svg class="why-pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M16 4l2.5 7h7.5l-6 4.5 2.5 7L16 18l-6.5 4.5 2.5-7L6 11h7.5z"/>
+          </svg>
+          <div class="why-pillar-title">Award-Winning</div>
+          <p class="why-pillar-body">Consistently recognised by leading legal directories for corporate excellence.</p>
+        </div>
+        <div class="why-pillar">
+          <svg class="why-pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="16" cy="16" r="12"/>
+            <path d="M16 10v6l4 2"/>
+          </svg>
+          <div class="why-pillar-title">Responsive</div>
+          <p class="why-pillar-body">Direct partner access and 24-hour response commitment to all active clients.</p>
+        </div>
+        <div class="why-pillar">
+          <svg class="why-pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="6" y="8" width="20" height="16" rx="1"/>
+            <path d="M10 14h12M10 18h8"/>
+          </svg>
+          <div class="why-pillar-title">Transparent</div>
+          <p class="why-pillar-body">Clear fee structures, honest counsel, and no surprises on billing.</p>
+        </div>
+        <div class="why-pillar">
+          <svg class="why-pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 26V14l10-8 10 8v12"/>
+            <rect x="12" y="18" width="8" height="8"/>
+          </svg>
+          <div class="why-pillar-title">Established</div>
+          <p class="why-pillar-body">Over 25 years serving clients with stability, continuity, and institutional knowledge.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual reveal">
+      <div class="why-quote-block">
+        <div class="why-quote-mark">"</div>
+        <p class="why-quote-text">The measure of a great lawyer is not just what they know — it is how wisely they apply that knowledge on your behalf.</p>
+        <div class="why-quote-attr">— James A. Mitchell, Managing Partner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header reveal">
+      <div class="section-label" style="justify-content:center;">Client Voices</div>
+      <h2 class="section-title">What Our Clients <em>Say</em></h2>
+      <div class="gold-divider" style="margin: 20px auto;"></div>
+    </div>
+
+    <div class="testimonials-track">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"Their command of the M&A process was exceptional. Every detail was handled with precision and we closed a complex acquisition without a single complication."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RC</div>
+          <div>
+            <div class="testimonial-name">Robert Chen</div>
+            <div class="testimonial-company">CEO, Meridian Capital Group</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"We have relied on [Firm Name] Law for governance counsel for seven years. Their advice is always clear, commercially sound, and delivered with genuine care for our success."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">LW</div>
+          <div>
+            <div class="testimonial-name">Laura Walsh</div>
+            <div class="testimonial-company">General Counsel, Hartwell Industries</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"When our dispute escalated to federal court, David Caldwell's preparation and courtroom presence made all the difference. A remarkable outcome in a very difficult matter."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MP</div>
+          <div>
+            <div class="testimonial-name">Marcus Patel</div>
+            <div class="testimonial-company">Founder, Vertex Technologies</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-banner-inner reveal">
+    <h2 class="cta-banner-title">Ready to Protect What You've Built?</h2>
+    <p class="cta-banner-sub">Schedule a confidential consultation with one of our senior attorneys today.</p>
+    <a href="#contact" class="btn-dark">Request a Free Consultation</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-content reveal">
+      <div class="section-label" style="color: rgba(201,168,76,0.8)">Contact Us</div>
+      <h2 class="section-title" style="color:white">Let's Start a <em>Conversation</em></h2>
+      <div class="gold-divider"></div>
+      <p class="section-body">
+        Our attorneys are available for a confidential consultation. Tell us about your matter — we'll respond within one business day.
+      </p>
+
+      <ul class="contact-details">
+        <li class="contact-detail">
+          <svg class="contact-detail-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 3h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 10.9a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          <div>
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-value">+1 (212) 555-0100</div>
+          </div>
+        </li>
+        <li class="contact-detail">
+          <svg class="contact-detail-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value">counsel@firmname.com</div>
+          </div>
+        </li>
+        <li class="contact-detail">
+          <svg class="contact-detail-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <div>
+            <div class="contact-detail-label">Office</div>
+            <div class="contact-detail-value">One Financial Plaza, 44th Floor<br>New York, NY 10005</div>
+          </div>
+        </li>
+        <li class="contact-detail">
+          <svg class="contact-detail-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <div>
+            <div class="contact-detail-label">Office Hours</div>
+            <div class="contact-detail-value">Monday – Friday, 8:00 AM – 6:00 PM</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="form-title">Request a Consultation</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="James">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" placeholder="Mitchell">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="james@company.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Company / Organisation</label>
+        <input type="text" class="form-input" placeholder="Your Company Name">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Area of Interest</label>
+        <select class="form-select">
+          <option value="">Select Practice Area</option>
+          <option>Mergers & Acquisitions</option>
+          <option>Corporate Governance</option>
+          <option>Commercial Contracts</option>
+          <option>Business Formation</option>
+          <option>Securities & Finance</option>
+          <option>Dispute Resolution</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Brief Description of Matter</label>
+        <textarea class="form-textarea" placeholder="Please describe your legal matter in a few sentences..."></textarea>
+      </div>
+
+      <button class="form-submit" onclick="handleSubmit()">Submit Consultation Request</button>
+
+      <p class="form-disclaimer">All communications are protected by attorney-client privilege. Your information will not be shared with third parties. Submission of this form does not constitute an attorney-client relationship.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">[Firm Name] Law</div>
+        <div class="footer-brand-sub">Attorneys at Law · Est. 1999</div>
+        <p class="footer-brand-body">Providing distinguished corporate and business law counsel to clients who demand excellence, precision, and unwavering commitment.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Practice Areas</div>
+        <ul class="footer-links">
+          <li><a href="#practice">Mergers & Acquisitions</a></li>
+          <li><a href="#practice">Corporate Governance</a></li>
+          <li><a href="#practice">Commercial Contracts</a></li>
+          <li><a href="#practice">Business Formation</a></li>
+          <li><a href="#practice">Securities & Finance</a></li>
+          <li><a href="#practice">Dispute Resolution</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">The Firm</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#attorneys">Our Attorneys</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#testimonials">Client Results</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:+12125550100">+1 (212) 555-0100</a></li>
+          <li><a href="mailto:counsel@firmname.com">counsel@firmname.com</a></li>
+          <li><a href="#contact">One Financial Plaza<br>New York, NY 10005</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 [Firm Name] Law. All rights reserved. Attorney advertising. Prior results do not guarantee a similar outcome.</div>
+      <ul class="footer-legal-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit() {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ Request Received — We\'ll Be in Touch';
+    btn.style.background = '#1a3356';
+    btn.style.color = '#C9A84C';
+    btn.disabled = true;
+  }
+
+  // Smooth scroll for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
